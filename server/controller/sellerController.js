@@ -8,13 +8,13 @@ import 'dotenv/config';
 
 
 // seller login : /api/seller/login
-
-
 export const sellerLogin = async(req,res)=>{
+  console.log("hii")
    try{
      const {email,password} = req.body;
 
     if(password===process.env.SELLER_PASSWORD && email === process.env.SELLER_EMAIL){
+      
         const token=jwt.sign({email},process.env.JWT_SECRET,{expiresIn:'7d'})
           res.cookie('sellerToken',token,{
             httpOnly:true,  // prevent js to acccess cookies
@@ -24,7 +24,6 @@ export const sellerLogin = async(req,res)=>{
         });
 
         return res.json({success:true, message:"Seller Logged In"});
-
     }
     else{
         return res.json({success:false, message:"Invalid Credentials"});
@@ -58,7 +57,6 @@ export const sellerLogout = async(req,res)=>{
             httpOnly:true,
             secure: process.env.NODE_ENV==='production',
             sameSite: process.env.NODE_ENV==='production'?'none':'strict'
-
         })
 
         return res.json({success:true,message:"Logged Out"})
